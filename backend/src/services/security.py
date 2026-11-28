@@ -50,3 +50,10 @@ def reviewer(user=Depends(current_user)):
     if user['role'] != Role.REVIEWER:
         raise HTTPException(403, '需要复核员权限')
     return user['sub']
+
+
+def warehouse(user=Depends(current_user)):
+    """Shelf work is done on the floor by the operator or the stores clerk."""
+    if user['role'] not in (Role.OPERATOR, Role.VIEWER):
+        raise HTTPException(403, '需要经办员或库房员权限')
+    return user['sub']

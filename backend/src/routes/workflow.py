@@ -4,9 +4,9 @@ from sqlalchemy import text
 from src.config.settings import cache, engine
 from src.controllers.workflow import download
 from src.models.tables import audit, cases, evidence, runs
-from src.schemas.workflow import CaseForm, LoginForm, ReviewForm
-from src.services import domain, workflow
-from src.services.security import current_user, login, operator, reviewer
+from src.schemas.workflow import CaseForm, LoginForm, ReservationForm, ReviewForm
+from src.services import domain, shelves, workflow
+from src.services.security import current_user, login, operator, reviewer, warehouse
 
 router = APIRouter()
 
@@ -62,6 +62,31 @@ def export_evidence(identity: int, _=Depends(current_user)):
 @router.post('/evidence/{identity}/review')
 def review_evidence(identity: int, form: ReviewForm, actor=Depends(reviewer)):
     return workflow.review(identity, form.note, actor)
+
+
+@router.get('/shelves')
+def shelf_overview(_=Depends(current_user)):
+    return shelves.overview()
+
+
+@router.post('/shelves/reservations', status_code=201)
+def reserve_shelves(form: ReservationForm, actor=Depends(warehouse)):
+    return shelves.reserve(form.model_dump(), actor)
+
+
+@router.post('/shelves/reservations/{identity}/sign')
+def sign_reservation(identity: int, actor=Depends(reviewer)):
+    return shelves.sign(identity, actor)
+
+
+@router.post('/shelves/reservations/{identity}/reclaim')
+def reclaim_reservation(identity: int, actor=Depends(warehouse)):
+    return shelves.reclaim(identity, actor)
+
+
+@router.post('/shelves/reap')
+def reap_reservations(_=Depends(warehouse)):
+    return shelves.reap()
 
 
 @router.get('/audit')

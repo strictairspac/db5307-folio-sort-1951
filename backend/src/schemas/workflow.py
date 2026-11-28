@@ -15,3 +15,11 @@ class CaseForm(BaseModel):
 
 class ReviewForm(BaseModel):
     note: str = Field(min_length=1, max_length=500)
+
+
+class ReservationForm(BaseModel):
+    order_no: str | None = Field(default=None, max_length=64)
+    request_key: str | None = Field(default=None, max_length=80)
+    ttl_seconds: int = Field(default=900, ge=1, le=604800)
+    evidence_id: int | None = None
+    items: list[Any] | None = None

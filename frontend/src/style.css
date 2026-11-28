@@ -69,6 +69,19 @@ td { border-top:1px solid var(--line); min-width: 3.3rem; max-width: 35ch; }
 .metrics dt { font-weight: 600; font-size: .89em; }
 .status { display:inline-block; border:1px solid var(--line); padding:.05em .55em; border-radius:var(--radius); white-space:nowrap; font-size:.88em; }
 .status[data-state='complete'] { color: oklch(.35 .09 150); border-color: oklch(.78 .11 151); }
+.status[data-state='held'] { color: oklch(.35 .09 150); border-color: oklch(.78 .11 151); }
+.status[data-state='signed'] { color: oklch(.33 .11 260); border-color: oklch(.72 .1 260); background: oklch(.95 .03 260); }
+.status[data-state='waiting'] { color: oklch(.42 .11 78); border-color: oklch(.8 .12 78); background: oklch(.96 .04 78); }
+.status[data-state='expired'],.status[data-state='released'],.status[data-state='free'] { color: var(--muted); }
+.shelf-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(6.6rem,1fr)); gap: .55rem; }
+.shelf-slot { display: grid; gap: .3rem; align-content: start; min-height: 5.6rem; padding: .6rem .7rem; border: 1px solid var(--line); background: var(--sheet); }
+.shelf-slot strong { font-size: 1.02em; }
+.shelf-slot small { word-break: break-all; }
+.shelf-slot[data-state='free'] { background: var(--soft); color: var(--muted); border-style: dashed; }
+.shelf-slot[data-state='held'] { border-color: oklch(.78 .11 151); }
+.shelf-slot[data-state='signed'] { background: oklch(.95 .03 260); border-color: oklch(.72 .1 260); }
+.inline-form { margin-top: .8rem; }
+.shelf-slot .status { justify-self: start; }
 .status[data-state='failed'],.error { color: oklch(.36 .15 27); background: oklch(.94 .045 26); }
 .error { padding:.7rem .9rem; margin-bottom:1rem; border-inline-start:3px solid currentColor; }
 .empty { margin:0; padding:1.3rem; color:var(--muted); background:var(--soft); }

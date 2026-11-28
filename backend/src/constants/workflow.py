@@ -12,3 +12,11 @@ class Status(StrEnum):
     RUNNING = 'running'
     COMPLETE = 'complete'
     FAILED = 'failed'
+
+
+class ReservationStatus(StrEnum):
+    WAITING = 'waiting'
+    HELD = 'held'
+    SIGNED = 'signed'
+    EXPIRED = 'expired'
+    RELEASED = 'released'
